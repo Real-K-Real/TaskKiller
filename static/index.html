@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Менеджер задач</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Менеджер задач</h1>
+            <p>Планируйте свои дела и следите за их выполнением</p>
+        </header>
+
+
+        <!-- Форма создания и редактирования -->
+
+        <section class="form-section">
+
+            <h2 id="form-title">Создать новую задачу</h2>
+
+            <form id="task-form">
+
+                <input type="hidden" id="task-id">
+
+                <label for="title">Название задачи *</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Введите название задачи"
+                    maxlength="100"
+                    required
+                >
+
+
+                <label for="description">Описание</label>
+
+                <textarea
+                    id="description"
+                    placeholder="Введите описание задачи"
+                    maxlength="500"
+                ></textarea>
+
+
+                <label for="deadline">Срок выполнения *</label>
+
+                <input
+                    type="date"
+                    id="deadline"
+                    required
+                >
+
+
+                <label for="priority">Приоритет *</label>
+
+                <select id="priority" required>
+
+                    <option value="Низкий">Низкий</option>
+
+                    <option value="Средний" selected>Средний</option>
+
+                    <option value="Высокий">Высокий</option>
+
+                </select>
+
+
+                <label for="status">Статус *</label>
+
+                <select id="status" required>
+
+                    <option value="Новая">Новая</option>
+
+                    <option value="В работе">В работе</option>
+
+                    <option value="Выполнена">Выполнена</option>
+
+                </select>
+
+
+                <div class="form-buttons">
+
+                    <button type="submit" id="submit-button">
+                        Добавить задачу
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancel-button"
+                        class="cancel-button"
+                        hidden
+                    >
+                        Отмена
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Список задач и фильтры -->
+
+        <section class="filter-section">
+
+            <h2>Мои задачи</h2>
+
+            <div class="filters">
+
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Поиск по названию..."
+                >
+
+
+                <select id="filter-status">
+
+                    <option value="">Все статусы</option>
+
+                    <option value="Новая">Новая</option>
+
+                    <option value="В работе">В работе</option>
+
+                    <option value="Выполнена">Выполнена</option>
+
+                </select>
+
+
+                <select id="filter-priority">
+
+                    <option value="">Все приоритеты</option>
+
+                    <option value="Низкий">Низкий</option>
+
+                    <option value="Средний">Средний</option>
+
+                    <option value="Высокий">Высокий</option>
+
+                </select>
+
+            </div>
+
+
+            <div id="tasks-list" class="tasks-list">
+
+                <!-- Сюда JavaScript добавляет задачи -->
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
