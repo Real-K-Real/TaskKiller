@@ -7,5 +7,5 @@ class Task:
     title: str
     description: str
     deadline: date
-    priority: int
+    priority: str
     status: str

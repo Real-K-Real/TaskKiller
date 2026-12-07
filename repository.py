@@ -16,7 +16,7 @@ def row_to_task(row):
 def get_all_tasks(
         db: sqlite3.Connection,
         status: Optional[str] = None,
-        priority: Optional[int] = None,
+        priority: Optional[str] = None,
         search: Optional[str] = None
 ):
     query = "SELECT * FROM tasks WHERE 1=1"
